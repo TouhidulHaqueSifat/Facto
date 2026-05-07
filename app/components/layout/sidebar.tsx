@@ -110,7 +110,7 @@ export default SideBar;*/}
 
 
 import React, { useState } from 'react';
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 // Assuming you are using an icon for the toggle button, e.g., a "Menu" icon. 
 // I'll create a simple one below, but you can use an imported icon.
 import { TalkLiveLogo } from "~/utils/images/logo.image";
@@ -118,17 +118,23 @@ import { DashBoardIcon, MySchedulIcon, StudentManagement, TutorManagemet, ClassM
 
 // Helper function to render the Link item
 const NavItem: React.FC<{ to: string, icon: string, label: string }> = ({ to, icon, label }) => {
-    const navLinkClasses = 'flex items-center gap-2 py-4 px-3 hover:bg-[#D7E9FF] rounded-xl transition-colors duration-200';
-    const linkTextClasses = 'font-medium text-gray-700 leading-6';
+    
     
     // Note: max-w-[274px] and max-h-[56px] are removed from the main div for flexibility
     return (
-        <div className={navLinkClasses}>
+        <NavLink
+            to={to}
+            className={({ isActive }) =>
+                `flex items-center gap-2 py-4 px-3 rounded-xl transition-colors duration-200 
+                ${isActive 
+                    ? 'bg-[#D7E9FF] text-[#144B8A] font-semibold' 
+                    : 'text-gray-700 hover:bg-[#D7E9FF] font-medium'
+                }`
+            }
+        >
             <img src={icon} alt={`${label} Icon`} className="w-6 h-6" />
-            <Link to={to} className={linkTextClasses}>
-                {label}
-            </Link>
-        </div>
+            <span className="leading-6">{label}</span>
+        </NavLink>
     );
 };
 
